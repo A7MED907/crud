@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Add Product Form -->
+        <div class="form-section">
+            <h2>Add Product</h2>
+            <form id="productForm" class="product-form">
+                <div class="form-group">
+                    <label for="productName">Product Name:</label>
+                    <input type="text" id="productName" name="productName" required>
+                    <span class="error-message" id="nameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Price:</label>
+                    <input type="number" id="productPrice" name="productPrice" step="0.01" min="0" required>
+                    <span class="error-message" id="priceError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Category:</label>
+                    <input type="text" id="productCategory" name="productCategory" required>
+                    <span class="error-message" id="categoryError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">Description:</label>
+                    <textarea id="productDescription" name="productDescription" rows="4" required></textarea>
+                    <span class="error-message" id="descriptionError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="productImage">Product Image:</label>
+                    <input type="file" id="productImage" name="productImage" accept="image/*" required>
+                    <span class="error-message" id="imageError"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Product</button>
+                <button type="button" id="cancelEdit" class="btn btn-secondary" style="display: none;">Cancel Edit</button>
+            </form>
+        </div>
+
+        <!-- Search Panel -->
+        <div class="search-section">
+            <h3>Search Products</h3>
+            <div class="search-controls">
+                <input type="text" id="searchInput" placeholder="Search by name, category, or description...">
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+                <button id="clearSearch" class="btn btn-secondary">Clear</button>
+            </div>
+        </div>
+
+        <!-- Products Display -->
+        <div class="products-section">
+            <h3>Products</h3>
+            <div id="productsContainer" class="products-grid">
+                <!-- Products will be displayed here -->
+            </div>
+            <div id="noProducts" class="no-products" style="display: none;">
+                <p>No products found. Add your first product above!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Edit Product</h3>
+            <form id="editForm" class="product-form">
+                <input type="hidden" id="editProductId">
+                
+                <div class="form-group">
+                    <label for="editProductName">Product Name:</label>
+                    <input type="text" id="editProductName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editProductPrice">Price:</label>
+                    <input type="number" id="editProductPrice" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editProductCategory">Category:</label>
+                    <input type="text" id="editProductCategory" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editProductDescription">Description:</label>
+                    <textarea id="editProductDescription" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="editProductImage">Product Image:</label>
+                    <input type="file" id="editProductImage" accept="image/*">
+                    <small>Leave empty to keep current image</small>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-primary">Update Product</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
